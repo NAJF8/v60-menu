@@ -140,13 +140,17 @@ header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);
 /* ---------- HERO ---------- */
 .hero{position:relative;margin-top:8px;border-radius:22px;overflow:hidden;
   background:radial-gradient(130% 100% at 50% 0%, var(--surface-2), var(--bg));
-  padding:72px 24px 54px;text-align:center;isolation:isolate;}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.7;}
+  min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+  padding:175px 24px 34px;text-align:center;isolation:isolate;}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.85;}
 .hero::before{content:'';position:absolute;inset:0;z-index:1;
-  background:linear-gradient(180deg, rgba(13,13,13,.1) 0%, var(--bg) 96%);}
-.hero h1{font-size:clamp(32px,6vw,58px);margin:0 0 12px;color:var(--ink);position:relative;z-index:2;
+  background:linear-gradient(180deg, rgba(13,13,13,0) 0%, rgba(13,13,13,.15) 45%, var(--bg) 98%);}
+.hero h1{font-size:clamp(30px,5.6vw,54px);margin:0 0 10px;color:var(--ink);position:relative;z-index:2;
   will-change:transform;}
-.hero p{color:var(--ink-soft);max-width:520px;margin:0 auto 26px;position:relative;z-index:2;font-size:15px;}
+.hero p{color:var(--ink-soft);max-width:520px;margin:0 auto 22px;position:relative;z-index:2;font-size:15px;}
+@media (max-width:600px){
+  .hero{min-height:320px;padding:150px 18px 26px;}
+}
 .btn{
   display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
   border:none;padding:14px 30px;border-radius:40px;font-weight:700;font-size:15px;cursor:pointer;
@@ -199,7 +203,10 @@ header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);
 .section-title{display:flex;align-items:baseline;gap:10px;margin:36px 2px 16px;}
 .section-title h2{font-size:26px;margin:0;}
 .section-title span{color:var(--muted);font-size:13px;}
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+@media (min-width:768px){
+  .menu-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;}
+}
 .card{
   background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;
   cursor:pointer;transform:perspective(600px) rotateX(0) rotateY(0);transition:transform .25s ease, box-shadow .25s;
@@ -208,18 +215,27 @@ header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);
 .card.show{animation:cardIn .5s ease forwards;}
 @keyframes cardIn{to{opacity:1;transform:translateY(0);}}
 .card:hover{box-shadow:0 18px 34px var(--shadow);}
-.card-media{height:120px;display:flex;align-items:center;justify-content:center;
+.card-media{height:126px;display:flex;align-items:center;justify-content:center;padding:8px;
   background:linear-gradient(135deg,var(--surface-2),var(--bg-soft));color:var(--accent);}
 .card-media svg{width:46px;height:46px;}
-.card-body{padding:14px 14px 16px;min-width:0;}
-.card-name{font-weight:800;font-size:15px;margin:0 0 2px;color:var(--walnut);}
-.card-name small{display:block;font-weight:500;color:var(--muted);font-size:12px;}
-.card-desc{color:var(--ink-soft);font-size:12.5px;margin:4px 0 10px;min-height:32px;}
-.card-foot{display:flex;align-items:center;justify-content:space-between;}
-.price{font-weight:800;color:var(--walnut);font-family:'Anton',sans-serif;font-size:16px;}
-.add-btn{border:1px solid var(--accent);background:transparent;color:var(--accent);width:32px;height:32px;
+.card-media img{max-width:86%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.22));transition:transform .25s ease;}
+.card:hover .card-media img{transform:scale(1.06);}
+.card-body{padding:12px 12px 14px;min-width:0;}
+.card-name{font-weight:800;font-size:14.5px;margin:0 0 2px;color:var(--walnut);}
+.card-name small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;}
+.card-desc{color:var(--ink-soft);font-size:12px;margin:4px 0 10px;min-height:30px;}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.price{font-weight:800;color:var(--walnut);font-family:'Anton',sans-serif;font-size:15px;}
+.add-btn{border:1px solid var(--accent);background:transparent;color:var(--accent);width:30px;height:30px;flex-shrink:0;
   border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
 .add-btn:hover{background:var(--accent);color:var(--accent-ink);}
+@media (max-width:480px){
+  .card-media{height:112px;}
+  .card-body{padding:10px 10px 12px;}
+  .card-name{font-size:13.5px;}
+  .card-desc{font-size:11.5px;min-height:28px;}
+  .price{font-size:14px;}
+}
 
 /* ---------- MODAL ---------- */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;opacity:0;visibility:hidden;
@@ -230,9 +246,10 @@ header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);
   padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));transition:transform .4s cubic-bezier(.2,.8,.2,1);}
 .modal.open{transform:translate(-50%,0);}
 .modal-close{position:absolute;top:14px;inset-inline-end:16px;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;}
-.modal-media{height:140px;border-radius:14px;background:linear-gradient(135deg,var(--surface-2),var(--bg-soft));
-  display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:14px;}
+.modal-media{height:150px;border-radius:14px;background:linear-gradient(135deg,var(--surface-2),var(--bg-soft));
+  display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:14px;padding:10px;}
 .modal-media svg{width:60px;height:60px;}
+.modal-media img{max-width:85%;max-height:100%;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25));}
 .modal h3{margin:0 0 4px;font-size:22px;}
 .modal .muted{color:var(--muted);font-size:13px;margin:0 0 12px;}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;flex-wrap:wrap;}
@@ -702,24 +719,24 @@ const CATS = [
   {id:'offers', ar:'العروض', en:'Offers', icon:'star'}
 ];
 const DEFAULT_ITEMS = [
-  {id:1,cat:'coffee',ar:'V60 بور أوفر',en:'V60 Pour Over',ar_d:'تحضير يدوي دقيق يبرز نكهة الحبة الأصلية',en_d:'Hand-poured precision brewing',price:5000,acidity:70,sizes:['S','M']},
-  {id:2,cat:'coffee',ar:'كيميكس',en:'Chemex',ar_d:'قهوة نظيفة وخفيفة بطعم غني',en_d:'Clean, light-bodied rich coffee',price:5500,acidity:60,sizes:['M']},
-  {id:3,cat:'coffee',ar:'إسبريسو',en:'Espresso',ar_d:'جرعة مركزة وقوية من أجود الحبوب',en_d:'Bold concentrated shot',price:3000,acidity:40,sizes:['S','D']},
-  {id:4,cat:'coffee',ar:'لاتيه',en:'Latte',ar_d:'إسبريسو مع حليب مخفوق ناعم',en_d:'Espresso with steamed milk',price:4000,acidity:35,sizes:['S','M','L']},
-  {id:5,cat:'coffee',ar:'كابتشينو',en:'Cappuccino',ar_d:'توازن مثالي بين القهوة والرغوة',en_d:'Perfect espresso-foam balance',price:4000,acidity:35,sizes:['S','M']},
-  {id:6,cat:'coffee',ar:'كولد برو',en:'Cold Brew',ar_d:'تخمير بارد لمدة 18 ساعة',en_d:'18-hour slow cold extraction',price:4500,acidity:30,sizes:['M','L']},
-  {id:7,cat:'cold',ar:'آيس لاتيه',en:'Iced Latte',ar_d:'لاتيه بارد منعش',en_d:'Chilled refreshing latte',price:4500,sizes:['M','L']},
-  {id:8,cat:'cold',ar:'فرابتشينو',en:'Frappuccino',ar_d:'مخفوق بارد كريمي',en_d:'Creamy blended ice coffee',price:5000,sizes:['M','L']},
-  {id:9,cat:'cold',ar:'ليموناضة',en:'Lemonade',ar_d:'ليمون طازج ونعناع',en_d:'Fresh lemon & mint',price:3500,sizes:['M']},
-  {id:10,cat:'tea',ar:'ماتشا لاتيه',en:'Matcha Latte',ar_d:'ماتشا يابانية أصلية',en_d:'Authentic Japanese matcha',price:5000,sizes:['M']},
-  {id:11,cat:'tea',ar:'شاي چاي',en:'Chai Latte',ar_d:'توابل دافئة وحليب',en_d:'Warm spices & milk',price:4500,sizes:['M']},
-  {id:12,cat:'tea',ar:'أعشاب',en:'Herbal Tea',ar_d:'مزيج أعشاب طبيعي خالٍ من الكافيين',en_d:'Caffeine-free herbal blend',price:3000,sizes:['M']},
-  {id:13,cat:'sweets',ar:'تشيز كيك',en:'Cheesecake',ar_d:'قطعة غنية وكريمية',en_d:'Rich creamy slice',price:5000,sizes:['M']},
-  {id:14,cat:'sweets',ar:'كرواسان',en:'Croissant',ar_d:'مخبوز طازج يوميًا',en_d:'Baked fresh daily',price:3000,sizes:['M']},
-  {id:15,cat:'sweets',ar:'كوكيز',en:'Cookies',ar_d:'شوكولاتة بلجيكية',en_d:'Belgian chocolate chip',price:2000,sizes:['M']},
-  {id:16,cat:'meals',ar:'سندويش جبن',en:'Cheese Sandwich',ar_d:'خبز محمص وجبنة مشوية',en_d:'Toasted bread & melted cheese',price:4500,sizes:['M']},
-  {id:17,cat:'meals',ar:'بانيني دجاج',en:'Chicken Panini',ar_d:'دجاج مشوي وخضار طازجة',en_d:'Grilled chicken & fresh veggies',price:6000,sizes:['M']},
-  {id:18,cat:'offers',ar:'عرض الصباح',en:'Morning Deal',ar_d:'قهوة + كرواسان بسعر مميز',en_d:'Coffee + croissant combo',price:6000,sizes:['M']}
+  {id:1,cat:'coffee',ar:'V60 بور أوفر',en:'V60 Pour Over',ar_d:'تحضير يدوي دقيق يبرز نكهة الحبة الأصلية',en_d:'Hand-poured precision brewing',price:5000,acidity:70,sizes:['S','M'],img:'assets/menu/v60-pour-over.png'},
+  {id:2,cat:'coffee',ar:'كيميكس',en:'Chemex',ar_d:'قهوة نظيفة وخفيفة بطعم غني',en_d:'Clean, light-bodied rich coffee',price:5500,acidity:60,sizes:['M'],img:'assets/menu/chemex.png'},
+  {id:3,cat:'coffee',ar:'إسبريسو',en:'Espresso',ar_d:'جرعة مركزة وقوية من أجود الحبوب',en_d:'Bold concentrated shot',price:3000,acidity:40,sizes:['S','D'],img:'assets/menu/espresso.png'},
+  {id:4,cat:'coffee',ar:'لاتيه',en:'Latte',ar_d:'إسبريسو مع حليب مخفوق ناعم',en_d:'Espresso with steamed milk',price:4000,acidity:35,sizes:['S','M','L'],img:'assets/menu/latte.png'},
+  {id:5,cat:'coffee',ar:'كابتشينو',en:'Cappuccino',ar_d:'توازن مثالي بين القهوة والرغوة',en_d:'Perfect espresso-foam balance',price:4000,acidity:35,sizes:['S','M'],img:'assets/menu/cappuccino.png'},
+  {id:6,cat:'coffee',ar:'كولد برو',en:'Cold Brew',ar_d:'تخمير بارد لمدة 18 ساعة',en_d:'18-hour slow cold extraction',price:4500,acidity:30,sizes:['M','L'],img:'assets/menu/cold-brew.png'},
+  {id:7,cat:'cold',ar:'آيس لاتيه',en:'Iced Latte',ar_d:'لاتيه بارد منعش',en_d:'Chilled refreshing latte',price:4500,sizes:['M','L'],img:'assets/menu/iced-latte.png'},
+  {id:8,cat:'cold',ar:'فرابتشينو',en:'Frappuccino',ar_d:'مخفوق بارد كريمي',en_d:'Creamy blended ice coffee',price:5000,sizes:['M','L'],img:'assets/menu/frappuccino.png'},
+  {id:9,cat:'cold',ar:'ليموناضة',en:'Lemonade',ar_d:'ليمون طازج ونعناع',en_d:'Fresh lemon & mint',price:3500,sizes:['M'],img:'assets/menu/lemonade.png'},
+  {id:10,cat:'tea',ar:'ماتشا لاتيه',en:'Matcha Latte',ar_d:'ماتشا يابانية أصلية',en_d:'Authentic Japanese matcha',price:5000,sizes:['M'],img:'assets/menu/matcha-latte.png'},
+  {id:11,cat:'tea',ar:'شاي چاي',en:'Chai Latte',ar_d:'توابل دافئة وحليب',en_d:'Warm spices & milk',price:4500,sizes:['M'],img:'assets/menu/chai-latte.png'},
+  {id:12,cat:'tea',ar:'أعشاب',en:'Herbal Tea',ar_d:'مزيج أعشاب طبيعي خالٍ من الكافيين',en_d:'Caffeine-free herbal blend',price:3000,sizes:['M'],img:'assets/menu/herbal-tea.png'},
+  {id:13,cat:'sweets',ar:'تشيز كيك',en:'Cheesecake',ar_d:'قطعة غنية وكريمية',en_d:'Rich creamy slice',price:5000,sizes:['M'],img:'assets/menu/cheesecake.png'},
+  {id:14,cat:'sweets',ar:'كرواسان',en:'Croissant',ar_d:'مخبوز طازج يوميًا',en_d:'Baked fresh daily',price:3000,sizes:['M'],img:'assets/menu/croissant.png'},
+  {id:15,cat:'sweets',ar:'كوكيز',en:'Cookies',ar_d:'شوكولاتة بلجيكية',en_d:'Belgian chocolate chip',price:2000,sizes:['M'],img:'assets/menu/cookies.png'},
+  {id:16,cat:'meals',ar:'سندويش جبن',en:'Cheese Sandwich',ar_d:'خبز محمص وجبنة مشوية',en_d:'Toasted bread & melted cheese',price:4500,sizes:['M'],img:'assets/menu/cheese-sandwich.png'},
+  {id:17,cat:'meals',ar:'بانيني دجاج',en:'Chicken Panini',ar_d:'دجاج مشوي وخضار طازجة',en_d:'Grilled chicken & fresh veggies',price:6000,sizes:['M'],img:'assets/menu/chicken-panini.png'},
+  {id:18,cat:'offers',ar:'عرض الصباح',en:'Morning Deal',ar_d:'قهوة + كرواسان بسعر مميز',en_d:'Coffee + croissant combo',price:6000,sizes:['M'],img:'assets/menu/morning-deal.png'}
 ];
 const DEFAULT_EVENTS = [
   {id:1,ar:'ليلة القهوة المختصة',en:'Specialty Coffee Night',date:'2026-12-20T19:00:00',ar_d:'تذوق جماعي لأفضل محاصيل الموسم',en_d:"A shared cupping of this season's best lots",icon:'🍵',free:true,recurring:true},
@@ -729,7 +746,11 @@ const DEFAULT_EVENTS = [
 function loadLS(key, fallback){ try{ const v=localStorage.getItem(key); return v?JSON.parse(v):fallback; }catch(e){ return fallback; } }
 function saveLS(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
 
-let ITEMS = loadLS('v60_menu_items', DEFAULT_ITEMS);
+const DEFAULT_IMG_BY_ID = Object.fromEntries(DEFAULT_ITEMS.map(i=>[i.id, i.img]));
+let ITEMS = loadLS('v60_menu_items', DEFAULT_ITEMS).map(i=>({
+  ...i,
+  img: i.img || DEFAULT_IMG_BY_ID[i.id] || ''
+}));
 let EVENTS = loadLS('v60_events', DEFAULT_EVENTS);
 let CART = loadLS('v60_cart', []);
 
@@ -925,6 +946,13 @@ document.getElementById('exploreBtn').addEventListener('click', ()=>{
 });
 
 /* ================= MENU RENDER ================= */
+function renderItemMedia(item, catIcon){
+  if(item.img){
+    const alt = (LANG==='ar'?item.ar:item.en).replace(/"/g,'&quot;');
+    return `<img src="${item.img}" alt="${alt}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span style="display:none">${ICONS[catIcon]}</span>`;
+  }
+  return ICONS[catIcon];
+}
 function renderMenu(){
   const root = document.getElementById('menuSections');
   root.innerHTML = CATS.map(c=>{
@@ -934,7 +962,7 @@ function renderMenu(){
       <div class="section-title"><h2>${LANG==='ar'?c.ar:c.en}</h2><span>${items.length} ${LANG==='ar'?'عنصر':'items'}</span></div>
       <div class="menu-grid">
         ${items.map(i=>`<div class="card" data-id="${i.id}">
-          <div class="card-media">${ICONS[c.icon]}</div>
+          <div class="card-media">${renderItemMedia(i, c.icon)}</div>
           <div class="card-body">
             <p class="card-name">${LANG==='ar'?i.ar:i.en}<small>${LANG==='ar'?i.en:i.ar}</small></p>
             <p class="card-desc">${LANG==='ar'?i.ar_d:i.en_d}</p>
@@ -973,7 +1001,7 @@ function openModal(id){
   modalItem = ITEMS.find(i=>i.id===id); if(!modalItem) return;
   modalQty=1; modalSize = modalItem.sizes ? modalItem.sizes[0] : null;
   const cat = CATS.find(c=>c.id===modalItem.cat);
-  document.getElementById('modalMedia').innerHTML = ICONS[cat.icon];
+  document.getElementById('modalMedia').innerHTML = renderItemMedia(modalItem, cat.icon);
   document.getElementById('modalName').textContent = LANG==='ar'?modalItem.ar:modalItem.en;
   document.getElementById('modalDesc').textContent = LANG==='ar'?modalItem.ar_d:modalItem.en_d;
   document.getElementById('qtyVal').textContent = modalQty;
