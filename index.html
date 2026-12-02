@@ -106,9 +106,9 @@ img{max-width:100%;}
 header{
   position:sticky;top:env(safe-area-inset-top,0px);z-index:60;
   display:flex;align-items:center;justify-content:space-between;
-  padding:18px 4px;transition:background .4s,padding .4s,box-shadow .4s;
+  padding:10px 4px;background:var(--bg);transition:background .4s,box-shadow .4s;
 }
-header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);padding:10px 4px;
+header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);
   margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));
   margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
