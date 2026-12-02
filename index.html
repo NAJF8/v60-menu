@@ -510,6 +510,29 @@ footer p,footer a{display:block;color:var(--ink-soft);font-size:13px;margin-bott
 
   <div id="menuSections"></div>
 
+  <section class="events">
+    <div class="section-title"><h2 data-i18n="eventsTitle">ما يصير عندنا</h2><span data-i18n="eventsSub">فعاليات وأجواء V60</span></div>
+    <div class="event-grid" id="eventGrid"></div>
+  </section>
+
+  <section class="club">
+    <div class="section-title"><h2 data-i18n="clubTitle">نادي V60</h2><span data-i18n="clubSub">اشترك واجمع امتيازات كل زيارة</span></div>
+    <div class="club-wrap">
+      <div id="clubJoinBox" class="club-join">
+        <div class="f-group">
+          <label data-i18n="clubNameLbl">الاسم</label>
+          <input type="text" id="clubName" data-i18n-ph="clubNamePh" placeholder="اسمك">
+        </div>
+        <div class="f-group">
+          <label data-i18n="clubPhoneLbl">رقم الهاتف</label>
+          <input type="tel" id="clubPhone" data-i18n-ph="clubPhonePh" placeholder="07xx xxx xxxx">
+        </div>
+        <button class="btn" id="clubJoinBtn" data-i18n="clubJoinBtn">انضم الآن</button>
+      </div>
+      <div id="clubCardBox" class="club-card" style="display:none;"></div>
+    </div>
+  </section>
+
   <section class="about">
     <div class="about-mark">
       <svg viewBox="0 0 64 64" fill="none">
@@ -536,29 +559,6 @@ footer p,footer a{display:block;color:var(--ink-soft);font-size:13px;margin-bott
       <p data-i18n="promoGiftDesc">اختر مبلغاً مفتوحاً أو منتجاً من المنيو، وخلّي اللحظة توصل بطريقتنا.</p>
     </div>
     <button class="promo-gift-btn" id="promoGiftBtn" data-i18n="promoGiftBtn">اختيار هدية الآن</button>
-  </section>
-
-  <section class="events">
-    <div class="section-title"><h2 data-i18n="eventsTitle">ما يصير عندنا</h2><span data-i18n="eventsSub">فعاليات وأجواء V60</span></div>
-    <div class="event-grid" id="eventGrid"></div>
-  </section>
-
-  <section class="club">
-    <div class="section-title"><h2 data-i18n="clubTitle">نادي V60</h2><span data-i18n="clubSub">اشترك واجمع امتيازات كل زيارة</span></div>
-    <div class="club-wrap">
-      <div id="clubJoinBox" class="club-join">
-        <div class="f-group">
-          <label data-i18n="clubNameLbl">الاسم</label>
-          <input type="text" id="clubName" data-i18n-ph="clubNamePh" placeholder="اسمك">
-        </div>
-        <div class="f-group">
-          <label data-i18n="clubPhoneLbl">رقم الهاتف</label>
-          <input type="tel" id="clubPhone" data-i18n-ph="clubPhonePh" placeholder="07xx xxx xxxx">
-        </div>
-        <button class="btn" id="clubJoinBtn" data-i18n="clubJoinBtn">انضم الآن</button>
-      </div>
-      <div id="clubCardBox" class="club-card" style="display:none;"></div>
-    </div>
   </section>
 </main>
 
