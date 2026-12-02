@@ -1,5 +1,9 @@
+<!doctype html>
 <!-- layout: splash overlay -> sticky header -> hero -> sticky category rail -> menu sections grid -> events strip -> footer; floating cart + AI assistant docked bottom corners -->
-<meta name="claude:viewport-fit-sides" content="cover">
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>V60 Menu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -14,18 +18,18 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0D0D0D; --bg-soft:#161108; --surface:#1A0A00; --surface-2:#221207;
+    --bg:#0D0D0D; --bg-soft:#141414; --surface:#161616; --surface-2:#1C1C1C;
     --ink:#F5EDD6; --ink-soft:#D9C9A3; --muted:#AC9770;
-    --accent:#C9A84C; --accent-ink:#1A0A00; --line:rgba(245,237,214,.14);
-    --shadow:rgba(0,0,0,.5);
+    --accent:#C9A84C; --accent-ink:#0D0D0D; --line:rgba(245,237,214,.12);
+    --shadow:rgba(0,0,0,.6);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0D0D0D; --bg-soft:#161108; --surface:#1A0A00; --surface-2:#221207;
+  --bg:#0D0D0D; --bg-soft:#141414; --surface:#161616; --surface-2:#1C1C1C;
   --ink:#F5EDD6; --ink-soft:#D9C9A3; --muted:#AC9770;
-  --accent:#C9A84C; --accent-ink:#1A0A00; --line:rgba(245,237,214,.14);
-  --shadow:rgba(0,0,0,.5);
+  --accent:#C9A84C; --accent-ink:#0D0D0D; --line:rgba(245,237,214,.12);
+  --shadow:rgba(0,0,0,.6);
   color-scheme:dark;
 }
 /* Seasonal overrides layer on top of whichever light/dark is active */
@@ -56,7 +60,7 @@ img{max-width:100%;}
 
 /* ---------- SPLASH ---------- */
 #splash{
-  position:fixed;inset:0;z-index:999;background:linear-gradient(160deg,#1A0A00,#0D0D0D);
+  position:fixed;inset:0;z-index:999;background:linear-gradient(160deg,#141414,#0D0D0D);
   display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;
   transition:opacity .8s ease, visibility .8s ease;
 }
@@ -92,9 +96,12 @@ header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);paddi
   margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));
   margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
-.brand{display:flex;align-items:center;gap:8px;direction:ltr;font-family:'Playfair Display',serif;font-size:21px;letter-spacing:2px;color:var(--ink);}
+.brand{display:flex;align-items:center;gap:10px;direction:ltr;font-family:'Playfair Display',serif;font-size:21px;letter-spacing:2px;color:var(--ink);}
 .brand b{color:var(--accent);}
-.brand .logo-mark{width:30px;height:30px;color:var(--accent);flex:0 0 auto;}
+.logo-badge{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--accent);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  background:radial-gradient(circle at 35% 30%, var(--surface-2), var(--surface));}
+.brand .logo-mark{width:22px;height:22px;color:var(--accent);flex:0 0 auto;}
 .hdr-actions{display:flex;align-items:center;gap:10px;}
 .icon-btn{
   width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
@@ -111,7 +118,7 @@ header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);paddi
 .hero{position:relative;margin-top:8px;border-radius:22px;overflow:hidden;
   background:radial-gradient(130% 100% at 50% 0%, var(--surface-2), var(--bg));
   padding:72px 24px 54px;text-align:center;isolation:isolate;}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.5;}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.7;}
 .hero::before{content:'';position:absolute;inset:0;z-index:1;
   background:linear-gradient(180deg, rgba(13,13,13,.1) 0%, var(--bg) 96%);}
 .hero h1{font-size:clamp(32px,6vw,58px);margin:0 0 12px;color:var(--ink);position:relative;z-index:2;
@@ -139,20 +146,29 @@ header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);paddi
 
 /* ---------- FILTER BAR ---------- */
 .filter-toggle-wrap{position:relative;flex:0 0 auto;}
-#filterToggle{display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:30px;
+#filterToggle{position:relative;display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:30px;
   border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);font-size:13px;
   font-weight:700;cursor:pointer;white-space:nowrap;}
 #filterToggle.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
-.filter-bar{display:none;flex-direction:column;gap:10px;position:absolute;top:calc(100% + 10px);
-  inset-inline-end:0;z-index:70;background:var(--surface);border:1px solid var(--line);border-radius:16px;
-  padding:14px;box-shadow:0 14px 34px var(--shadow);min-width:230px;}
-.filter-bar.open{display:flex;}
+#filterToggle .fdot{position:absolute;top:4px;inset-inline-end:6px;width:8px;height:8px;border-radius:50%;
+  background:var(--accent);border:1.5px solid var(--surface);display:none;}
+#filterToggle .fdot.show{display:block;}
+.filter-bar{display:none;flex-direction:column;gap:12px;position:absolute;top:calc(100% + 10px);
+  inset-inline-end:0;z-index:70;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:16px;box-shadow:0 16px 40px var(--shadow);min-width:250px;}
+.filter-bar.open{display:flex;animation:filterIn .2s ease;}
+@keyframes filterIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+.filter-bar-head{display:flex;align-items:center;justify-content:space-between;}
+.filter-bar-head h4{margin:0;font-size:14px;color:var(--ink);}
+.filter-clear{background:none;border:none;color:var(--accent);font-size:11.5px;font-weight:700;cursor:pointer;padding:0;}
+.filter-section-label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:-4px;}
 .filter-chips-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .filter-chip{padding:7px 14px;border-radius:18px;border:1px solid var(--line);background:var(--bg);
-  color:var(--ink-soft);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+  color:var(--ink-soft);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .2s;}
+.filter-chip:hover{border-color:var(--accent);}
 .filter-chip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
-.filter-select{width:100%;padding:8px 12px;border-radius:12px;border:1px solid var(--line);
-  background:var(--bg);color:var(--ink);font-size:12px;font-weight:700;font-family:inherit;}
+.filter-select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;}
 
 /* ---------- MENU ---------- */
 .section-title{display:flex;align-items:baseline;gap:10px;margin:36px 2px 16px;}
@@ -230,6 +246,10 @@ header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);paddi
   padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));transition:transform .4s cubic-bezier(.2,.8,.2,1);}
 #gift-panel.open{transform:translate(-50%,0);}
 .gift-amounts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+.gift-mode-row{display:flex;gap:8px;margin:14px 0;}
+.gift-mode-opt{flex:1;text-align:center;padding:10px 8px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--ink-soft);font-size:12.5px;font-weight:700;cursor:pointer;transition:all .2s;}
+.gift-mode-opt.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
 .gift-card-preview{background:linear-gradient(135deg,var(--accent),#8a6f33);color:var(--accent-ink);
   border-radius:16px;padding:20px;margin-top:16px;text-align:center;display:none;}
 .gift-card-preview.show{display:block;}
@@ -339,12 +359,14 @@ footer p,footer a{display:block;color:var(--ink-soft);font-size:13px;margin-bott
 
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
 </style>
+</head>
+<body>
 
 <div id="splash">
   <svg class="splash-mark" viewBox="0 0 64 64" fill="none">
-    <path d="M20 16 L44 16 L34 30 L30 30 Z" fill="currentColor"/>
-    <path class="draw" d="M18 36 H46 L43 50 A4 4 0 0 1 39 53.4 H25 A4 4 0 0 1 21 50 Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
-    <path class="draw" d="M46 40 q7 1 6 7 q-1 5 -7 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    <path class="draw" d="M14 14 H50 L32 40 Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M24 46 H40 L37.5 56 A3 3 0 0 1 34.6 58 H29.4 A3 3 0 0 1 26.5 56 Z" fill="currentColor"/>
+    <circle cx="32" cy="40" r="1.6" fill="currentColor"/>
   </svg>
   <div class="splash-logo">V60</div>
   <div class="splash-tag" id="splashTag"></div>
@@ -358,11 +380,13 @@ footer p,footer a{display:block;color:var(--ink-soft);font-size:13px;margin-bott
     <button class="icon-btn lang-btn" id="langBtn">EN</button>
   </div>
   <div class="brand">
-    <svg class="logo-mark" viewBox="0 0 64 64" fill="none">
-      <path d="M20 16 L44 16 L34 30 L30 30 Z" fill="currentColor"/>
-      <path d="M18 36 H46 L43 50 A4 4 0 0 1 39 53.4 H25 A4 4 0 0 1 21 50 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M46 40 q7 1 6 7 q-1 5 -7 4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-    </svg>
+    <span class="logo-badge">
+      <svg class="logo-mark" viewBox="0 0 64 64" fill="none">
+        <path d="M14 14 H50 L32 40 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M24 46 H40 L37.5 56 A3 3 0 0 1 34.6 58 H29.4 A3 3 0 0 1 26.5 56 Z" fill="currentColor"/>
+        <circle cx="32" cy="40" r="1.6" fill="currentColor"/>
+      </svg>
+    </span>
     V<b>60</b>
   </div>
   <div class="hdr-actions">
@@ -386,7 +410,7 @@ footer p,footer a{display:block;color:var(--ink-soft);font-size:13px;margin-bott
 
 <main class="wrap">
   <section class="hero">
-    <video class="hero-video" autoplay muted loop playsinline><source src="assets/hero-process.mp4" type="video/mp4"></video>
+    <video class="hero-video" autoplay muted loop playsinline preload="auto"><source src="assets/hero-process.mp4" type="video/mp4"></video>
     <h1 id="heroTitle" data-i18n="heroTitle">قهوة تُروى، لا تُشرب فقط</h1>
     <p data-i18n="heroDesc">V60 — تحميص خاص، تحضير دقيق، وتجربة تستحق أن تُحكى.</p>
     <button class="btn pulse" id="exploreBtn" data-i18n="exploreBtn">اكتشف القائمة</button>
@@ -395,7 +419,7 @@ footer p,footer a{display:block;color:var(--ink-soft);font-size:13px;margin-bott
   <div class="cat-rail">
     <div class="cat-scroll" id="catScroll"></div>
     <div class="filter-toggle-wrap">
-      <button id="filterToggle">🔍 <span data-i18n="filterLabel">فلترة</span></button>
+      <button id="filterToggle">🔍 <span data-i18n="filterLabel">فلترة</span><span class="fdot" id="filterDot"></span></button>
       <div class="filter-bar" id="filterBar"></div>
     </div>
   </div>
@@ -503,8 +527,18 @@ footer p,footer a{display:block;color:var(--ink-soft);font-size:13px;margin-bott
 <div id="gift-panel">
   <h3 data-i18n="giftCardTitle" style="text-align:center;margin-top:0;">🎁 بطاقة هدية V60</h3>
   <p class="muted" style="text-align:center;" data-i18n="giftCardSub">اشترِ بطاقة واهدِها لمن تحب</p>
-  <div class="row"><span class="label" data-i18n="giftAmountLabel">القيمة</span></div>
-  <div class="gift-amounts" id="giftAmounts"></div>
+  <div class="gift-mode-row">
+    <div class="gift-mode-opt active" id="gmAmount" data-i18n="gmAmount">💳 مبلغ مفتوح</div>
+    <div class="gift-mode-opt" id="gmItem" data-i18n="gmItem">☕ منتج من المنيو</div>
+  </div>
+  <div id="gcAmountWrap">
+    <div class="row"><span class="label" data-i18n="giftAmountLabel">القيمة</span></div>
+    <div class="gift-amounts" id="giftAmounts"></div>
+  </div>
+  <div id="gcItemWrap" style="display:none;">
+    <div class="row"><span class="label" data-i18n="gmItem">☕ منتج من المنيو</span></div>
+    <select class="filter-select" id="gcItemSelect" style="width:100%;margin-bottom:10px;"></select>
+  </div>
   <input type="text" id="gcFrom" data-i18n-ph="gcFromPh" placeholder="اسمك" style="width:100%;margin-bottom:8px;">
   <input type="text" id="gcTo" data-i18n-ph="gcToPh" placeholder="اسم المستلم" style="width:100%;margin-bottom:8px;">
   <textarea id="gcMsg" rows="2" data-i18n-ph="gcMsgPh" placeholder="رسالة إهداء (اختياري)" style="width:100%;"></textarea>
@@ -587,7 +621,7 @@ const I18N = {
     filterAll:'الكل', filterUnder:'أقل من 4,000', filterMid:'4,000–5,000', filterOver:'أكثر من 5,000',
     sortDefault:'الأحدث', sortLow:'السعر: الأقل أولاً', sortHigh:'السعر: الأعلى أولاً',
     filterLabel:'فلترة', orderTypeLabel:'طريقة الاستلام', orderPickup:'🏠 استلام من المقهى', orderCar:'🚗 طلب من السيارة',
-    carInfoPh:'وصف السيارة / رقم اللوحة ورقم الهاتف'},
+    carInfoPh:'وصف السيارة / رقم اللوحة ورقم الهاتف', gmAmount:'💳 مبلغ مفتوح', gmItem:'☕ منتج من المنيو'},
   en:{heroTitle:'Coffee that tells a story', heroDesc:'V60 — special roasts, precise brewing, an experience worth sharing.',
     exploreBtn:'Explore Menu', eventsTitle:"What's Happening", eventsSub:'V60 events & vibes',
     ftContact:'Contact Us', ftHours:'Opening Hours', ftHours1:'Daily: 8 AM – 12 AM',
@@ -606,7 +640,7 @@ const I18N = {
     filterAll:'All', filterUnder:'Under 4,000', filterMid:'4,000–5,000', filterOver:'Over 5,000',
     sortDefault:'Newest', sortLow:'Price: Low to High', sortHigh:'Price: High to Low',
     filterLabel:'Filter', orderTypeLabel:'Pickup method', orderPickup:'🏠 Pickup at counter', orderCar:'🚗 Order from car',
-    carInfoPh:'Car description / plate & phone number'}
+    carInfoPh:'Car description / plate & phone number', gmAmount:'💳 Open amount', gmItem:'☕ Menu item'}
 };
 let LANG = loadLS('v60_lang','ar');
 function t(key){ return I18N[LANG][key] || key; }
@@ -629,9 +663,14 @@ function renderFilterBar(){
     {id:'mid', label:t('filterMid')},
     {id:'over', label:t('filterOver')}
   ];
-  bar.innerHTML = `<div class="filter-chips-row">`
+  const isActive = FILTERS.price!=='all' || FILTERS.sort!=='default';
+  document.getElementById('filterDot').classList.toggle('show', isActive);
+  bar.innerHTML = `<div class="filter-bar-head"><h4>${t('filterLabel')}</h4>${isActive?`<button class="filter-clear" id="filterClear">${LANG==='ar'?'مسح':'Clear'}</button>`:''}</div>
+      <div class="filter-section-label">${LANG==='ar'?'السعر':'Price'}</div>
+      <div class="filter-chips-row">`
     + chips.map(c=>`<div class="filter-chip ${FILTERS.price===c.id?'active':''}" data-price="${c.id}"><span dir="ltr">${c.label}</span></div>`).join('')
     + `</div>
+      <div class="filter-section-label">${LANG==='ar'?'الترتيب':'Sort by'}</div>
       <select class="filter-select" id="sortSelect">
         <option value="default" ${FILTERS.sort==='default'?'selected':''}>${t('sortDefault')}</option>
         <option value="low" ${FILTERS.sort==='low'?'selected':''}>${t('sortLow')}</option>
@@ -643,6 +682,8 @@ function renderFilterBar(){
   document.getElementById('sortSelect').addEventListener('change', e=>{
     FILTERS.sort = e.target.value; renderMenu();
   });
+  const clearBtn = document.getElementById('filterClear');
+  if(clearBtn) clearBtn.addEventListener('click', ()=>{ FILTERS={price:'all',sort:'default'}; renderFilterBar(); renderMenu(); });
 }
 function applyFilters(items){
   let out = items.filter(i=>{
@@ -934,8 +975,24 @@ function renderGiftAmounts(){
     gcAmount = parseInt(ch.getAttribute('data-amt')); renderGiftAmounts();
   }));
 }
+let GIFT_MODE = 'amount';
+function renderGiftItemSelect(){
+  const sel = document.getElementById('gcItemSelect');
+  sel.innerHTML = ITEMS.map(i=>`<option value="${i.id}">${LANG==='ar'?i.ar:i.en} — ${i.price.toLocaleString()} ${LANG==='ar'?'د.ع':'IQD'}</option>`).join('');
+}
+function setGiftMode(mode){
+  GIFT_MODE = mode;
+  document.getElementById('gmAmount').classList.toggle('active', mode==='amount');
+  document.getElementById('gmItem').classList.toggle('active', mode==='item');
+  document.getElementById('gcAmountWrap').style.display = mode==='amount' ? '' : 'none';
+  document.getElementById('gcItemWrap').style.display = mode==='item' ? '' : 'none';
+}
+document.getElementById('gmAmount').addEventListener('click', ()=>setGiftMode('amount'));
+document.getElementById('gmItem').addEventListener('click', ()=>setGiftMode('item'));
 function openGiftPanel(){
   renderGiftAmounts();
+  renderGiftItemSelect();
+  setGiftMode('amount');
   document.getElementById('gcPreview').classList.remove('show');
   document.getElementById('gcFrom').value=''; document.getElementById('gcTo').value=''; document.getElementById('gcMsg').value='';
   document.getElementById('giftOverlay').classList.add('open');
@@ -951,12 +1008,17 @@ document.getElementById('gcGenerate').addEventListener('click', ()=>{
   const from = document.getElementById('gcFrom').value.trim();
   const to = document.getElementById('gcTo').value.trim();
   if(!from || !to){ alert(LANG==='ar'?'الرجاء إدخال اسمك واسم المستلم':'Please enter your name and the recipient name'); return; }
+  let amount = gcAmount, itemName = null;
+  if(GIFT_MODE==='item'){
+    const it = ITEMS.find(i=>i.id===parseInt(document.getElementById('gcItemSelect').value));
+    amount = it.price; itemName = LANG==='ar'?it.ar:it.en;
+  }
   const code = genCode('V60GC');
   const cards = loadLS('v60_giftcards', []);
-  cards.unshift({code, amount: gcAmount, from, to, msg: document.getElementById('gcMsg').value.trim(), time: new Date().toISOString(), redeemed:false});
+  cards.unshift({code, amount, item: itemName, from, to, msg: document.getElementById('gcMsg').value.trim(), time: new Date().toISOString(), redeemed:false});
   saveLS('v60_giftcards', cards);
   document.getElementById('gcCode').textContent = code;
-  document.getElementById('gcAmountTxt').textContent = gcAmount.toLocaleString()+' '+(LANG==='ar'?'د.ع':'IQD');
+  document.getElementById('gcAmountTxt').textContent = itemName ? (itemName+' — '+amount.toLocaleString()+' '+(LANG==='ar'?'د.ع':'IQD')) : (amount.toLocaleString()+' '+(LANG==='ar'?'د.ع':'IQD'));
   document.getElementById('gcPreview').classList.add('show');
 });
 document.getElementById('gcCopy').addEventListener('click', ()=>{
@@ -1123,3 +1185,5 @@ setTimeout(()=>{ document.getElementById('splash').classList.add('out'); }, 3000
 /* ================= INIT ================= */
 applyMode(); applySeason(); applyLang(); renderThemePop();
 </script>
+</body>
+</html>

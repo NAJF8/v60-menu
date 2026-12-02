@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cairo:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
-  --bg:#0D0D0D; --surface:#1A0A00; --surface-2:#221207; --ink:#F5EDD6; --ink-soft:#D9C9A3;
-  --muted:#8A7458; --accent:#C9A84C; --accent-ink:#1A0A00; --line:rgba(245,237,214,.12);
+  --bg:#0D0D0D; --surface:#161616; --surface-2:#1C1C1C; --ink:#F5EDD6; --ink-soft:#D9C9A3;
+  --muted:#8A7458; --accent:#C9A84C; --accent-ink:#0D0D0D; --line:rgba(245,237,214,.12);
   --shadow:rgba(0,0,0,.5); --danger:#C0493B; --ok:#4E9B6E; --warn:#C9A84C;
   color-scheme:dark;
 }
@@ -213,7 +213,7 @@ select.status-sel{font-size:11.5px;padding:5px 8px;}
       <div class="view" id="view-gifts">
         <div class="panel">
           <h3>بطاقات الهدايا الصادرة</h3>
-          <div class="table-wrap"><table><thead><tr><th>الرمز</th><th>القيمة</th><th>من</th><th>إلى</th><th>الرسالة</th><th>مستخدمة</th><th>الوقت</th></tr></thead>
+          <div class="table-wrap"><table><thead><tr><th>الرمز</th><th>النوع</th><th>القيمة</th><th>من</th><th>إلى</th><th>الرسالة</th><th>مستخدمة</th><th>الوقت</th></tr></thead>
           <tbody id="giftCardsTable"></tbody></table></div>
         </div>
         <div class="panel">
@@ -408,11 +408,11 @@ function renderOrdersAdmin(){
 /* ---- GIFTS ---- */
 function renderGiftsAdmin(){
   document.getElementById('giftCardsTable').innerHTML = GIFTCARDS.map((g,idx)=>`
-    <tr><td style="font-family:'Playfair Display',serif;">${g.code}</td><td>${g.amount.toLocaleString()} د.ع</td>
+    <tr><td style="font-family:'Playfair Display',serif;">${g.code}</td><td>${g.item?('☕ '+g.item):'💳 مبلغ مفتوح'}</td><td>${g.amount.toLocaleString()} د.ع</td>
     <td>${g.from}</td><td>${g.to}</td><td>${g.msg||'-'}</td>
     <td><input type="checkbox" data-gidx="${idx}" ${g.redeemed?'checked':''}></td>
     <td>${new Date(g.time).toLocaleString('ar-IQ')}</td></tr>`).join('') ||
-    '<tr><td colspan="7" style="color:var(--muted);text-align:center;">لا توجد بطاقات هدايا بعد</td></tr>';
+    '<tr><td colspan="8" style="color:var(--muted);text-align:center;">لا توجد بطاقات هدايا بعد</td></tr>';
   document.querySelectorAll('[data-gidx]').forEach(cb=>cb.addEventListener('change', ()=>{
     GIFTCARDS[parseInt(cb.getAttribute('data-gidx'))].redeemed = cb.checked; saveLS('v60_giftcards', GIFTCARDS);
   }));
