@@ -205,7 +205,7 @@ select.status-sel{font-size:11.5px;padding:5px 8px;}
       <div class="view" id="view-orders">
         <div class="panel">
           <h3>كل الطلبات الواردة</h3>
-          <div class="table-wrap"><table><thead><tr><th>#</th><th>العناصر</th><th>ملاحظات</th><th>الإجمالي</th><th>الحالة</th><th>الوقت</th></tr></thead>
+          <div class="table-wrap"><table><thead><tr><th>#</th><th>العناصر</th><th>ملاحظات</th><th>الاستلام</th><th>الإجمالي</th><th>الحالة</th><th>الوقت</th></tr></thead>
           <tbody id="allOrders"></tbody></table></div>
         </div>
       </div>
@@ -391,6 +391,7 @@ function renderOrdersAdmin(){
   document.getElementById('allOrders').innerHTML = ORDERS.map((o,idx)=>`
     <tr><td>#${o.id.toString().slice(-4)}</td><td>${o.items.map(i=>i.name+' ×'+i.qty+(i.size?(' ('+i.size+')'):'')).join('، ')}</td>
     <td>${o.items.map(i=>i.note).filter(Boolean).join('، ')||'-'}</td>
+    <td>${o.orderType==='car' ? ('🚗 '+(o.carInfo||'سيارة')) : '🏠 مقهى'}</td>
     <td>${o.total.toLocaleString()} د.ع</td>
     <td><select class="status-sel" data-idx="${idx}">
       <option value="preparing" ${o.status==='preparing'?'selected':''}>قيد التحضير</option>
@@ -398,7 +399,7 @@ function renderOrdersAdmin(){
       <option value="delivered" ${o.status==='delivered'?'selected':''}>تم التسليم</option>
     </select></td>
     <td>${new Date(o.time).toLocaleString('ar-IQ')}</td></tr>`).join('') ||
-    '<tr><td colspan="6" style="color:var(--muted);text-align:center;">لا توجد طلبات بعد</td></tr>';
+    '<tr><td colspan="7" style="color:var(--muted);text-align:center;">لا توجد طلبات بعد</td></tr>';
   document.querySelectorAll('.status-sel').forEach(sel=>sel.addEventListener('change', ()=>{
     ORDERS[parseInt(sel.getAttribute('data-idx'))].status = sel.value; saveLS('v60_orders', ORDERS); renderDashboard();
   }));

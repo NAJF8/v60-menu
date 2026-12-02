@@ -127,8 +127,8 @@ header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);paddi
 
 /* ---------- CATEGORY RAIL ---------- */
 .cat-rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:50;
-  background:var(--bg);padding:14px 0 10px;margin-top:10px;}
-.cat-scroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;}
+  background:var(--bg);padding:14px 0 10px;margin-top:10px;display:flex;align-items:center;gap:10px;}
+.cat-scroll{flex:1;min-width:0;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;}
 .cat-scroll::-webkit-scrollbar{display:none;}
 .cat-chip{scroll-snap-align:start;flex:0 0 auto;display:flex;align-items:center;gap:8px;
   padding:10px 16px;border-radius:30px;border:1px solid var(--line);background:var(--surface);
@@ -138,12 +138,21 @@ header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);paddi
 .cat-chip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);transform:scale(1.06);}
 
 /* ---------- FILTER BAR ---------- */
-.filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 2px 4px;}
-.filter-chip{padding:7px 14px;border-radius:18px;border:1px solid var(--line);background:var(--surface);
+.filter-toggle-wrap{position:relative;flex:0 0 auto;}
+#filterToggle{display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:30px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);font-size:13px;
+  font-weight:700;cursor:pointer;white-space:nowrap;}
+#filterToggle.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+.filter-bar{display:none;flex-direction:column;gap:10px;position:absolute;top:calc(100% + 10px);
+  inset-inline-end:0;z-index:70;background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:14px;box-shadow:0 14px 34px var(--shadow);min-width:230px;}
+.filter-bar.open{display:flex;}
+.filter-chips-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.filter-chip{padding:7px 14px;border-radius:18px;border:1px solid var(--line);background:var(--bg);
   color:var(--ink-soft);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
 .filter-chip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
-.filter-select{margin-inline-start:auto;padding:8px 12px;border-radius:12px;border:1px solid var(--line);
-  background:var(--surface);color:var(--ink);font-size:12px;font-weight:700;font-family:inherit;}
+.filter-select{width:100%;padding:8px 12px;border-radius:12px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font-size:12px;font-weight:700;font-family:inherit;}
 
 /* ---------- MENU ---------- */
 .section-title{display:flex;align-items:baseline;gap:10px;margin:36px 2px 16px;}
@@ -299,6 +308,16 @@ header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);paddi
 .sum-row.total{color:var(--ink);font-weight:800;font-size:17px;}
 .empty-cart{color:var(--muted);text-align:center;padding:40px 0;font-size:13px;}
 
+/* ---------- order type ---------- */
+.order-type-label{font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:8px;}
+.order-type-row{display:flex;gap:8px;margin-bottom:10px;}
+.order-type-opt{flex:1;text-align:center;padding:10px 8px;border-radius:12px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink-soft);font-size:12px;font-weight:700;cursor:pointer;}
+.order-type-opt.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+#carInfo{display:none;width:100%;margin-bottom:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font-family:inherit;font-size:13px;}
+#carInfo.show{display:block;}
+
 /* ---------- confirmation ---------- */
 #confirm-pop{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:120;
   opacity:0;visibility:hidden;transition:opacity .3s;}
@@ -375,9 +394,11 @@ footer p,footer a{display:block;color:var(--ink-soft);font-size:13px;margin-bott
 
   <div class="cat-rail">
     <div class="cat-scroll" id="catScroll"></div>
+    <div class="filter-toggle-wrap">
+      <button id="filterToggle">🔍 <span data-i18n="filterLabel">فلترة</span></button>
+      <div class="filter-bar" id="filterBar"></div>
+    </div>
   </div>
-
-  <div class="filter-bar" id="filterBar"></div>
 
   <div id="menuSections"></div>
 
@@ -445,6 +466,12 @@ footer p,footer a{display:block;color:var(--ink-soft);font-size:13px;margin-bott
   <div class="cart-sum">
     <div class="sum-row"><span data-i18n="subtotal">المجموع الفرعي</span><span id="subtotalVal">0</span></div>
     <div class="sum-row total"><span data-i18n="total">الإجمالي</span><span id="totalVal">0</span></div>
+    <div class="order-type-label" data-i18n="orderTypeLabel">طريقة الاستلام</div>
+    <div class="order-type-row">
+      <div class="order-type-opt active" id="otPickup" data-i18n="orderPickup">🏠 استلام من المقهى</div>
+      <div class="order-type-opt" id="otCar" data-i18n="orderCar">🚗 طلب من السيارة</div>
+    </div>
+    <textarea id="carInfo" rows="2" data-i18n-ph="carInfoPh" placeholder="وصف السيارة / رقم اللوحة ورقم الهاتف"></textarea>
     <button class="btn" id="submitOrder" style="width:100%;justify-content:center;" data-i18n="submitOrder">إرسال الطلب</button>
   </div>
 </div>
@@ -558,7 +585,9 @@ const I18N = {
     gcFromPh:'اسمك', gcToPh:'اسم المستلم', gcMsgPh:'رسالة إهداء (اختياري)', gcGenerate:'إنشاء بطاقة الهدية',
     gcCodeLabel:'رمز البطاقة', gcCopy:'نسخ الرمز', gcCopied:'تم النسخ ✓', giftSentLabel:'رمز إهداء',
     filterAll:'الكل', filterUnder:'أقل من 4,000', filterMid:'4,000–5,000', filterOver:'أكثر من 5,000',
-    sortDefault:'الأحدث', sortLow:'السعر: الأقل أولاً', sortHigh:'السعر: الأعلى أولاً'},
+    sortDefault:'الأحدث', sortLow:'السعر: الأقل أولاً', sortHigh:'السعر: الأعلى أولاً',
+    filterLabel:'فلترة', orderTypeLabel:'طريقة الاستلام', orderPickup:'🏠 استلام من المقهى', orderCar:'🚗 طلب من السيارة',
+    carInfoPh:'وصف السيارة / رقم اللوحة ورقم الهاتف'},
   en:{heroTitle:'Coffee that tells a story', heroDesc:'V60 — special roasts, precise brewing, an experience worth sharing.',
     exploreBtn:'Explore Menu', eventsTitle:"What's Happening", eventsSub:'V60 events & vibes',
     ftContact:'Contact Us', ftHours:'Opening Hours', ftHours1:'Daily: 8 AM – 12 AM',
@@ -575,7 +604,9 @@ const I18N = {
     gcFromPh:'Your name', gcToPh:'Recipient name', gcMsgPh:'Gift message (optional)', gcGenerate:'Generate Gift Card',
     gcCodeLabel:'Card Code', gcCopy:'Copy Code', gcCopied:'Copied ✓', giftSentLabel:'Gift code',
     filterAll:'All', filterUnder:'Under 4,000', filterMid:'4,000–5,000', filterOver:'Over 5,000',
-    sortDefault:'Newest', sortLow:'Price: Low to High', sortHigh:'Price: High to Low'}
+    sortDefault:'Newest', sortLow:'Price: Low to High', sortHigh:'Price: High to Low',
+    filterLabel:'Filter', orderTypeLabel:'Pickup method', orderPickup:'🏠 Pickup at counter', orderCar:'🚗 Order from car',
+    carInfoPh:'Car description / plate & phone number'}
 };
 let LANG = loadLS('v60_lang','ar');
 function t(key){ return I18N[LANG][key] || key; }
@@ -598,8 +629,10 @@ function renderFilterBar(){
     {id:'mid', label:t('filterMid')},
     {id:'over', label:t('filterOver')}
   ];
-  bar.innerHTML = chips.map(c=>`<div class="filter-chip ${FILTERS.price===c.id?'active':''}" data-price="${c.id}"><span dir="ltr">${c.label}</span></div>`).join('')
-    + `<select class="filter-select" id="sortSelect">
+  bar.innerHTML = `<div class="filter-chips-row">`
+    + chips.map(c=>`<div class="filter-chip ${FILTERS.price===c.id?'active':''}" data-price="${c.id}"><span dir="ltr">${c.label}</span></div>`).join('')
+    + `</div>
+      <select class="filter-select" id="sortSelect">
         <option value="default" ${FILTERS.sort==='default'?'selected':''}>${t('sortDefault')}</option>
         <option value="low" ${FILTERS.sort==='low'?'selected':''}>${t('sortLow')}</option>
         <option value="high" ${FILTERS.sort==='high'?'selected':''}>${t('sortHigh')}</option>
@@ -821,6 +854,19 @@ function genCode(prefix){
   let s=''; for(let i=0;i<5;i++) s+=chars[Math.floor(Math.random()*chars.length)];
   return prefix+'-'+s;
 }
+let ORDER_TYPE = 'pickup';
+document.getElementById('otPickup').addEventListener('click', ()=>{
+  ORDER_TYPE='pickup';
+  document.getElementById('otPickup').classList.add('active');
+  document.getElementById('otCar').classList.remove('active');
+  document.getElementById('carInfo').classList.remove('show');
+});
+document.getElementById('otCar').addEventListener('click', ()=>{
+  ORDER_TYPE='car';
+  document.getElementById('otCar').classList.add('active');
+  document.getElementById('otPickup').classList.remove('active');
+  document.getElementById('carInfo').classList.add('show');
+});
 document.getElementById('submitOrder').addEventListener('click', ()=>{
   if(!CART.length) return;
   const orders = loadLS('v60_orders', []);
@@ -832,7 +878,8 @@ document.getElementById('submitOrder').addEventListener('click', ()=>{
     if(c.gift){ giftCode = genCode('GIFT'); giftCodes.push({code:giftCode, item: it?it.ar:'', to: c.gift.to, msg: c.gift.msg}); }
     return {name: it?it.ar:'', size:c.size, qty:c.qty, note:c.note, gift: c.gift||null, giftCode};
   });
-  orders.unshift({id: Date.now(), items: orderItems, total: subtotal, status:'preparing', time: new Date().toISOString()});
+  orders.unshift({id: Date.now(), items: orderItems, total: subtotal, status:'preparing', time: new Date().toISOString(),
+    orderType: ORDER_TYPE, carInfo: ORDER_TYPE==='car' ? document.getElementById('carInfo').value : ''});
   saveLS('v60_orders', orders);
   const lastOrderId = orders[0].id;
   CART = []; saveLS('v60_cart', CART); renderCart();
@@ -978,8 +1025,13 @@ function handleAi(msg){
   pushAi('user', msg);
   const m = msg.toLowerCase();
   let reply, suggest=null;
-  if(m.includes('كافيين') || m.includes('caffeine') || m.includes('بدون')){
-    suggest = ITEMS.find(i=>i.cat==='tea' && i.en==='Herbal Tea');
+  const itemMatch = ITEMS.find(i => m.includes(i.ar.toLowerCase()) || m.includes(i.en.toLowerCase()));
+  if(itemMatch){
+    suggest = itemMatch;
+    const price = itemMatch.price.toLocaleString()+(LANG==='ar'?' د.ع':' IQD');
+    reply = LANG==='ar' ? `${itemMatch.ar} — ${itemMatch.ar_d||''} السعر: ${price} ☕` : `${itemMatch.en} — ${itemMatch.en_d||''} Price: ${price} ☕`;
+  } else if(m.includes('كافيين') || m.includes('caffeine') || m.includes('بدون كافيين') || m.includes('decaf')){
+    suggest = ITEMS.find(i=>i.cat==='tea') || ITEMS.find(i=>i.en==='Herbal Tea');
     reply = LANG==='ar' ? 'جرّب الأعشاب الطبيعية، خفيفة ومنعشة بدون كافيين 🌿' : 'Try our Herbal Tea — light, soothing, no caffeine 🌿';
   } else if(m.includes('أقوى') || m.includes('strong') || m.includes('قوي')){
     suggest = ITEMS.find(i=>i.en==='Espresso');
@@ -987,12 +1039,35 @@ function handleAi(msg){
   } else if(m.includes('بارد') || m.includes('cold') || m.includes('منعش')){
     suggest = ITEMS.find(i=>i.en==='Iced Latte');
     reply = LANG==='ar' ? 'آيس لاتيه خيار منعش ومثالي لهذا الجو 🧊' : 'Our Iced Latte is a perfect refreshing pick 🧊';
-  } else if(m.includes('حلويات') || m.includes('dessert') || m.includes('كيك')){
-    suggest = ITEMS.find(i=>i.en==='Cheesecake');
+  } else if(m.includes('حلويات') || m.includes('dessert') || m.includes('كيك') || m.includes('sweet')){
+    suggest = ITEMS.find(i=>i.en==='Cheesecake') || ITEMS.find(i=>i.cat==='dessert');
     reply = LANG==='ar' ? 'تشيز كيك V60 خيار رائع يكمل قهوتك 🍰' : 'Our Cheesecake pairs beautifully with any coffee 🍰';
+  } else if(m.includes('ساعات') || m.includes('دوام') || m.includes('متى تفتح') || m.includes('hours') || m.includes('open')){
+    reply = LANG==='ar' ? t('ftHours1')+' 🕒' : t('ftHours1')+' 🕒';
+  } else if(m.includes('وين') || m.includes('موقع') || m.includes('عنوان') || m.includes('location') || m.includes('address') || m.includes('where')){
+    reply = LANG==='ar' ? 'نحن في بغداد، العراق — خريطة الفرع قريبًا على صفحتنا 📍' : "We're in Baghdad, Iraq — branch map coming soon 📍";
+  } else if(m.includes('انستغرام') || m.includes('instagram') || m.includes('سوشال')){
+    reply = LANG==='ar' ? 'تابعنا على انستغرام @v60_iq لآخر الفعاليات والعروض 📸' : 'Follow us on Instagram @v60_iq for events & offers 📸';
+  } else if(m.includes('سيارة') || m.includes('درايف') || m.includes('car') || m.includes('drive')){
+    reply = LANG==='ar' ? 'أكيد! اختار "🚗 طلب من السيارة" من السلة عند الدفع وراح نجهز طلبك وتستلمه بسيارتك 🚗' : 'Sure! Pick "🚗 Order from car" in the cart at checkout and we\'ll have it ready for curbside pickup 🚗';
+  } else if(m.includes('هدي') || m.includes('gift')){
+    reply = LANG==='ar' ? 'تقدر تهدي مشروب لصديق من زر الهدية بالمنتج 🎁، أو تشتري بطاقة هدية V60 بقيمة مفتوحة من أيقونة الهدية بالأعلى 🎁' : 'You can gift a drink straight from the item card 🎁, or get a V60 gift card with an open amount from the gift icon up top 🎁';
+  } else if(m.includes('تقييم') || m.includes('rate') || m.includes('rating')){
+    reply = LANG==='ar' ? 'بعد استلام طلبك راح نطلب منك تقييم بسيط بالنجوم وتعليق — رأيك يهمنا ⭐' : "After you receive your order we'll ask for a quick star rating & comment — your feedback matters ⭐";
+  } else if(m.includes('فعالي') || m.includes('event')){
+    reply = LANG==='ar' ? 'تابع قسم "ما يصير عندنا" بالموقع لفعاليات V60 وتقدر تحجز مكانك من هناك 🎉' : 'Check the "What\'s Happening" section for our events — you can reserve a spot there 🎉';
+  } else if(m.includes('دفع') || m.includes('كاش') || m.includes('payment') || m.includes('cash') || m.includes('card')){
+    reply = LANG==='ar' ? 'الدفع كاش أو كارت عند الاستلام بالمقهى أو بالسيارة 💳' : 'Payment is cash or card on pickup, at the counter or curbside 💳';
+  } else if(m.includes('الأكثر طلب') || m.includes('مشهور') || m.includes('افضل') || m.includes('best') || m.includes('popular')){
+    suggest = ITEMS.find(i=>i.en==='Latte') || ITEMS[0];
+    reply = LANG==='ar' ? `${suggest.ar} من أكثر المشروبات المطلوبة عندنا 🔥` : `${suggest.en} is one of our most popular picks 🔥`;
+  } else if(m.includes('شلون أطلب') || m.includes('كيف اطلب') || m.includes('how to order') || m.includes('how do i order')){
+    reply = LANG==='ar' ? 'اختار المشروب، حدد الحجم والكمية وأضفه للسلة، ثم اختار طريقة الاستلام وأرسل الطلب 🙌' : 'Pick a drink, choose size & quantity, add it to the cart, choose pickup method, and send your order 🙌';
+  } else if(m.includes('شكرا') || m.includes('thanks') || m.includes('thank you')){
+    reply = LANG==='ar' ? 'العفو! تسلم 🤍 تحتاج مساعدة ثانية؟' : "You're welcome! 🤍 Need anything else?";
   } else {
     suggest = ITEMS[Math.floor(Math.random()*6)];
-    reply = LANG==='ar' ? `أقترح عليك ${suggest.ar} — تجربة لازم تجربها ☕` : `I'd recommend ${suggest.en} — a must-try ☕`;
+    reply = LANG==='ar' ? `أقترح عليك ${suggest.ar} — تجربة لازم تجربها ☕ (أو اسألني عن أي منتج، الساعات، التوصيل، الهدايا...)` : `I'd recommend ${suggest.en} — a must-try ☕ (or ask me about any item, hours, car pickup, gifts...)`;
   }
   setTimeout(()=>{
     pushAi('bot', reply);
@@ -1016,6 +1091,17 @@ document.getElementById('langBtn').addEventListener('click', ()=>{ LANG = LANG==
 document.getElementById('modeBtn').addEventListener('click', ()=>{ MODE = MODE==='dark'?'light':'dark'; saveLS('v60_mode',MODE); applyMode(); });
 document.getElementById('themeBtnPos').addEventListener('click', e=>{ e.stopPropagation(); document.getElementById('theme-pop').classList.toggle('open'); });
 document.addEventListener('click', e=>{ if(!e.target.closest('#theme-pop') && !e.target.closest('#themeBtnPos')) document.getElementById('theme-pop').classList.remove('open'); });
+document.getElementById('filterToggle').addEventListener('click', e=>{
+  e.stopPropagation();
+  document.getElementById('filterBar').classList.toggle('open');
+  document.getElementById('filterToggle').classList.toggle('active', document.getElementById('filterBar').classList.contains('open'));
+});
+document.addEventListener('click', e=>{
+  if(!e.target.closest('.filter-toggle-wrap')){
+    document.getElementById('filterBar').classList.remove('open');
+    document.getElementById('filterToggle').classList.remove('active');
+  }
+});
 document.getElementById('searchBtn').addEventListener('click', ()=>{
   const q = prompt(LANG==='ar'?'ابحث عن منتج...':'Search a product...');
   if(q){ const found = ITEMS.find(i=> (i.ar+i.en).toLowerCase().includes(q.toLowerCase())); if(found) openModal(found.id); }
