@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V60 Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cairo:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#0D0D0D; --surface:#1A0A00; --surface-2:#221207; --ink:#F5EDD6; --ink-soft:#D9C9A3;
+  --muted:#8A7458; --accent:#C9A84C; --accent-ink:#1A0A00; --line:rgba(245,237,214,.12);
+  --shadow:rgba(0,0,0,.5); --danger:#C0493B; --ok:#4E9B6E; --warn:#C9A84C;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;}
+html,body{height:100%;margin:0;}
+body{
+  background:var(--bg); color:var(--ink); font-family:'Cairo',sans-serif;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(0px,env(safe-area-inset-top,0px)); padding-bottom:max(0px,env(safe-area-inset-bottom,0px));
+}
+h1,h2,h3{font-family:'Playfair Display',serif;}
+[hidden]{display:none!important;}
+button{font-family:inherit;cursor:pointer;}
+input,select,textarea{font-family:inherit;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);
+  border-radius:9px;padding:9px 11px;font-size:13.5px;}
+::selection{background:var(--accent);color:var(--accent-ink);}
+
+/* ---- LOGIN ---- */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;}
+.login-box{width:min(340px,90vw);background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:34px 26px;text-align:center;opacity:0;transform:translateY(16px);animation:lin .6s .1s forwards;box-shadow:0 30px 70px var(--shadow);}
+@keyframes lin{to{opacity:1;transform:none;}}
+.login-box h1{margin:0 0 4px;font-size:30px;letter-spacing:3px;}
+.login-box h1 b{color:var(--accent);}
+.login-box p{color:var(--muted);font-size:12.5px;margin:0 0 22px;}
+.login-box input{width:100%;margin-bottom:12px;}
+.login-box button{width:100%;background:var(--accent);color:var(--accent-ink);border:none;padding:11px;
+  border-radius:10px;font-weight:800;font-size:14px;margin-top:4px;}
+.login-err{color:var(--danger);font-size:12px;min-height:16px;margin-top:4px;}
+
+/* ---- SHELL ---- */
+#shell{display:none;}
+.shell-grid{display:grid;grid-template-columns:220px 1fr;min-height:100vh;}
+@media (max-width:760px){.shell-grid{grid-template-columns:1fr;}}
+aside{border-inline-end:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;}
+@media (max-width:760px){aside{border-inline-end:none;border-bottom:1px solid var(--line);
+  flex-direction:row;overflow-x:auto;padding:10px;}}
+.side-logo{font-family:'Playfair Display',serif;font-size:22px;letter-spacing:3px;margin:6px 10px 18px;}
+@media (max-width:760px){.side-logo{display:none;}}
+.side-logo b{color:var(--accent);}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--ink-soft);
+  font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;}
+.nav-item.active,.nav-item:hover{background:var(--surface-2);color:var(--ink);}
+.nav-item.active{color:var(--accent);}
+main{padding:24px;min-width:0;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+.topbar h2{margin:0;font-size:22px;}
+.logout{border:1px solid var(--line);background:none;color:var(--ink-soft);padding:8px 14px;border-radius:9px;font-size:12.5px;}
+
+.view{display:none;}
+.view.active{display:block;}
+
+/* stats */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px;}
+.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;}
+.stat-card .v{font-family:'Playfair Display',serif;font-size:26px;color:var(--accent);}
+.stat-card .l{color:var(--muted);font-size:12px;margin-top:4px;}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:20px;min-width:0;}
+.panel h3{margin:0 0 14px;font-size:16px;}
+.bars{display:flex;align-items:flex-end;gap:10px;height:140px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-width:0;}
+.bar{width:60%;background:linear-gradient(180deg,var(--accent),#8a6f33);border-radius:6px 6px 0 0;}
+.bar-col span{font-size:10.5px;color:var(--muted);text-align:center;}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th,td{padding:10px 8px;text-align:start;border-bottom:1px solid var(--line);}
+th{color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;}
+.table-wrap{overflow-x:auto;}
+.pill-status{padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700;}
+.pill-status.preparing{background:rgba(201,168,76,.18);color:var(--accent);}
+.pill-status.ready{background:rgba(78,155,110,.18);color:var(--ok);}
+.pill-status.delivered{background:rgba(255,255,255,.08);color:var(--muted);}
+select.status-sel{font-size:11.5px;padding:5px 8px;}
+
+.btn-sm{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:6px 11px;
+  border-radius:8px;font-size:11.5px;}
+.btn-acc{background:var(--accent);color:var(--accent-ink);border:none;font-weight:800;padding:9px 16px;border-radius:9px;font-size:13px;}
+.btn-del{border:1px solid var(--danger);color:var(--danger);background:none;padding:6px 10px;border-radius:8px;font-size:11.5px;}
+.row-flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px;}
+.form-grid label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);}
+.toggle-active{width:16px;height:16px;}
+
+/* season cards */
+.season-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;}
+.season-card{border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;cursor:pointer;}
+.season-card.active{border-color:var(--accent);background:rgba(201,168,76,.08);}
+.season-card .emo{font-size:28px;}
+.season-card .nm{margin-top:8px;font-weight:700;font-size:13px;}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="login-box">
+    <h1>V<b>60</b></h1>
+    <p>لوحة تحكم الأدمن</p>
+    <input id="luser" placeholder="اسم المستخدم" value="admin">
+    <input id="lpass" type="password" placeholder="كلمة المرور" value="v60admin">
+    <button id="loginBtn">تسجيل الدخول</button>
+    <div class="login-err" id="loginErr"></div>
+  </div>
+</div>
+
+<div id="shell">
+  <div class="shell-grid">
+    <aside>
+      <div class="side-logo">V<b>60</b> <small style="font-size:11px;color:var(--muted);">Admin</small></div>
+      <div class="nav-item active" data-view="dashboard">📊 لوحة البيانات</div>
+      <div class="nav-item" data-view="menu">☕ إدارة المنيو</div>
+      <div class="nav-item" data-view="events">🎉 الفعاليات</div>
+      <div class="nav-item" data-view="themes">🎨 الثيمات</div>
+      <div class="nav-item" data-view="orders">🧾 الطلبات</div>
+      <div class="nav-item" data-view="gifts">🎁 الهدايا</div>
+      <div class="nav-item" data-view="ratings">⭐ التقييمات</div>
+    </aside>
+    <main>
+      <div class="topbar"><h2 id="viewTitle">لوحة البيانات</h2><button class="logout" id="logoutBtn">تسجيل خروج</button></div>
+
+      <div class="view active" id="view-dashboard">
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="panel">
+          <h3>أكثر المنتجات طلبًا</h3>
+          <div class="bars" id="topBars"></div>
+        </div>
+        <div class="panel">
+          <h3>الطلبات الحالية (مباشر)</h3>
+          <div class="table-wrap"><table><thead><tr><th>#</th><th>العناصر</th><th>الإجمالي</th><th>الحالة</th><th>الوقت</th></tr></thead>
+          <tbody id="liveOrders"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="view" id="view-menu">
+        <div class="panel">
+          <h3>إضافة منتج جديد</h3>
+          <div class="form-grid">
+            <label>الاسم (عربي) <input id="mAr"></label>
+            <label>الاسم (English) <input id="mEn"></label>
+            <label>القسم <select id="mCat">
+              <option value="coffee">القهوة المختصة</option><option value="cold">المشروبات الباردة</option>
+              <option value="tea">الشاي والمشروبات</option><option value="sweets">الحلويات</option>
+              <option value="meals">الوجبات</option><option value="offers">العروض</option></select></label>
+            <label>السعر (د.ع) <input id="mPrice" type="number" value="4000"></label>
+            <label>وصف عربي <input id="mArD"></label>
+            <label>وصف English <input id="mEnD"></label>
+            <label>صورة (رابط اختياري) <input id="mImg" placeholder="https://..."></label>
+          </div>
+          <button class="btn-acc" id="addItemBtn">+ إضافة المنتج</button>
+        </div>
+        <div class="panel">
+          <h3>المنتجات الحالية</h3>
+          <div class="table-wrap"><table><thead><tr><th>الاسم</th><th>القسم</th><th>السعر</th><th>مفعل</th><th></th></tr></thead>
+          <tbody id="itemsTable"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="view" id="view-events">
+        <div class="panel">
+          <h3>إضافة فعالية</h3>
+          <div class="form-grid">
+            <label>العنوان (عربي) <input id="eAr"></label>
+            <label>العنوان (English) <input id="eEn"></label>
+            <label>التاريخ والوقت <input id="eDate" type="datetime-local"></label>
+            <label>وصف عربي <input id="eArD"></label>
+            <label>وصف English <input id="eEnD"></label>
+          </div>
+          <button class="btn-acc" id="addEventBtn">+ إضافة الفعالية</button>
+        </div>
+        <div class="panel">
+          <h3>الفعاليات الحالية</h3>
+          <div class="table-wrap"><table><thead><tr><th>العنوان</th><th>التاريخ</th><th></th></tr></thead>
+          <tbody id="eventsTable"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="view" id="view-themes">
+        <div class="panel">
+          <h3>تفعيل ثيم موسمي لجميع المستخدمين</h3>
+          <div class="season-grid" id="seasonGrid"></div>
+        </div>
+        <div class="panel">
+          <h3>جدولة الثيم (اختياري)</h3>
+          <div class="form-grid">
+            <label>تاريخ البداية <input id="thStart" type="date"></label>
+            <label>تاريخ النهاية <input id="thEnd" type="date"></label>
+          </div>
+          <button class="btn-acc" id="saveSchedule">حفظ الجدولة</button>
+          <p style="color:var(--muted);font-size:12px;margin-top:10px;" id="schedTxt"></p>
+        </div>
+      </div>
+
+      <div class="view" id="view-orders">
+        <div class="panel">
+          <h3>كل الطلبات الواردة</h3>
+          <div class="table-wrap"><table><thead><tr><th>#</th><th>العناصر</th><th>ملاحظات</th><th>الإجمالي</th><th>الحالة</th><th>الوقت</th></tr></thead>
+          <tbody id="allOrders"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="view" id="view-gifts">
+        <div class="panel">
+          <h3>بطاقات الهدايا الصادرة</h3>
+          <div class="table-wrap"><table><thead><tr><th>الرمز</th><th>القيمة</th><th>من</th><th>إلى</th><th>الرسالة</th><th>مستخدمة</th><th>الوقت</th></tr></thead>
+          <tbody id="giftCardsTable"></tbody></table></div>
+        </div>
+        <div class="panel">
+          <h3>رموز الإهداء المرفقة بالطلبات</h3>
+          <div class="table-wrap"><table><thead><tr><th>الرمز</th><th>المنتج</th><th>إلى</th><th>الرسالة</th><th>الطلب #</th></tr></thead>
+          <tbody id="orderGiftsTable"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="view" id="view-ratings">
+        <div class="stat-grid" id="ratingStatGrid"></div>
+        <div class="panel">
+          <h3>أحدث التقييمات</h3>
+          <div class="table-wrap"><table><thead><tr><th>النجوم</th><th>التعليق</th><th>رقم الطلب</th><th>الوقت</th></tr></thead>
+          <tbody id="ratingsTable"></tbody></table></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+function loadLS(key, fb){ try{ const v=localStorage.getItem(key); return v?JSON.parse(v):fb; }catch(e){ return fb; } }
+function saveLS(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+const DEFAULT_ITEMS_REF = null; // admin reads whatever the customer page seeded; if empty, seed minimal defaults
+let ITEMS = loadLS('v60_menu_items', [
+  {id:1,cat:'coffee',ar:'V60 بور أوفر',en:'V60 Pour Over',ar_d:'تحضير يدوي دقيق',en_d:'Hand-poured precision',price:5000,acidity:70,sizes:['S','M'],active:true}
+]);
+let EVENTS = loadLS('v60_events', []);
+let ORDERS = loadLS('v60_orders', []);
+let SEASON = loadLS('v60_season','default');
+let GIFTCARDS = loadLS('v60_giftcards', []);
+let RATINGS = loadLS('v60_ratings', []);
+
+const CAT_LABEL = {coffee:'القهوة المختصة',cold:'المشروبات الباردة',tea:'الشاي والمشروبات',sweets:'الحلويات',meals:'الوجبات',offers:'العروض'};
+const SEASONS = [
+  {id:'default', ar:'افتراضي V60', emoji:'☕'},{id:'christmas', ar:'كريسمس', emoji:'🎄'},
+  {id:'halloween', ar:'هالوين', emoji:'🎃'},{id:'summer', ar:'صيف', emoji:'☀️'},{id:'spring', ar:'ربيع', emoji:'🌸'}
+];
+
+/* ---- LOGIN ---- */
+document.getElementById('loginBtn').addEventListener('click', ()=>{
+  const u = document.getElementById('luser').value.trim();
+  const p = document.getElementById('lpass').value.trim();
+  if(u==='admin' && p==='v60admin'){
+    document.getElementById('login').style.display='none';
+    document.getElementById('shell').style.display='block';
+    renderAll();
+  } else {
+    document.getElementById('loginErr').textContent = 'بيانات الدخول غير صحيحة (جرّب admin / v60admin)';
+  }
+});
+document.getElementById('logoutBtn').addEventListener('click', ()=>{
+  document.getElementById('shell').style.display='none';
+  document.getElementById('login').style.display='flex';
+});
+
+/* ---- NAV ---- */
+document.querySelectorAll('.nav-item').forEach(nav=>{
+  nav.addEventListener('click', ()=>{
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    nav.classList.add('active');
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-'+nav.getAttribute('data-view')).classList.add('active');
+    document.getElementById('viewTitle').textContent = nav.textContent.trim();
+  });
+});
+
+function renderAll(){ renderDashboard(); renderMenuAdmin(); renderEventsAdmin(); renderThemesAdmin(); renderOrdersAdmin(); renderGiftsAdmin(); renderRatingsAdmin(); }
+
+function avgRating(){
+  if(!RATINGS.length) return null;
+  return (RATINGS.reduce((s,r)=>s+r.stars,0)/RATINGS.length);
+}
+
+/* ---- DASHBOARD ---- */
+function renderDashboard(){
+  const today = new Date().toDateString();
+  const todayOrders = ORDERS.filter(o=> new Date(o.time).toDateString()===today);
+  const totalToday = todayOrders.reduce((s,o)=>s+o.total,0);
+  const avg = avgRating();
+  document.getElementById('statGrid').innerHTML = `
+    <div class="stat-card"><div class="v">${todayOrders.length}</div><div class="l">طلبات اليوم</div></div>
+    <div class="stat-card"><div class="v">${totalToday.toLocaleString()}</div><div class="l">مبيعات اليوم (د.ع)</div></div>
+    <div class="stat-card"><div class="v">${ORDERS.length}</div><div class="l">إجمالي الطلبات</div></div>
+    <div class="stat-card"><div class="v">${ITEMS.filter(i=>i.active!==false).length}</div><div class="l">منتجات مفعلة</div></div>
+    <div class="stat-card"><div class="v">${avg?avg.toFixed(1)+' ⭐':'—'}</div><div class="l">متوسط التقييم (${RATINGS.length})</div></div>
+    <div class="stat-card"><div class="v">${GIFTCARDS.length}</div><div class="l">بطاقات هدايا صادرة</div></div>`;
+
+  const counts = {};
+  ORDERS.forEach(o=>o.items.forEach(it=>{ counts[it.name]=(counts[it.name]||0)+it.qty; }));
+  const top = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const max = Math.max(1, ...top.map(t=>t[1]));
+  document.getElementById('topBars').innerHTML = top.length ? top.map(([name,v])=>
+    `<div class="bar-col"><div class="bar" style="height:${(v/max)*110+6}px"></div><span>${name}<br><b style="color:var(--accent);">${v}</b></span></div>`
+  ).join('') : '<p style="color:var(--muted);font-size:13px;">لا توجد طلبات بعد</p>';
+
+  document.getElementById('liveOrders').innerHTML = ORDERS.slice(0,8).map(o=>`
+    <tr><td>#${o.id.toString().slice(-4)}</td><td>${o.items.map(i=>i.name+' ×'+i.qty).join('، ')}</td>
+    <td>${o.total.toLocaleString()}</td><td><span class="pill-status ${o.status}">${statusLabel(o.status)}</span></td>
+    <td>${new Date(o.time).toLocaleTimeString('ar-IQ')}</td></tr>`).join('') ||
+    '<tr><td colspan="5" style="color:var(--muted);text-align:center;">لا توجد طلبات</td></tr>';
+}
+function statusLabel(s){ return s==='preparing'?'قيد التحضير':s==='ready'?'جاهز':'تم التسليم'; }
+
+/* ---- MENU CRUD ---- */
+function renderMenuAdmin(){
+  document.getElementById('itemsTable').innerHTML = ITEMS.map((it,idx)=>`
+    <tr><td>${it.ar} <small style="color:var(--muted);">(${it.en})</small></td>
+    <td>${CAT_LABEL[it.cat]||it.cat}</td><td>${it.price.toLocaleString()} د.ع</td>
+    <td><input type="checkbox" class="toggle-active" data-idx="${idx}" ${it.active!==false?'checked':''}></td>
+    <td><button class="btn-del" data-del="${idx}">حذف</button></td></tr>`).join('');
+  document.querySelectorAll('.toggle-active').forEach(cb=>cb.addEventListener('change', ()=>{
+    ITEMS[parseInt(cb.getAttribute('data-idx'))].active = cb.checked; saveLS('v60_menu_items',ITEMS);
+  }));
+  document.querySelectorAll('#itemsTable [data-del]').forEach(b=>b.addEventListener('click', ()=>{
+    ITEMS.splice(parseInt(b.getAttribute('data-del')),1); saveLS('v60_menu_items',ITEMS); renderMenuAdmin(); renderDashboard();
+  }));
+}
+document.getElementById('addItemBtn').addEventListener('click', ()=>{
+  const ar=document.getElementById('mAr').value.trim(), en=document.getElementById('mEn').value.trim();
+  if(!ar||!en) return alert('أدخل الاسم بالعربي والإنجليزي');
+  ITEMS.push({
+    id: Date.now(), cat: document.getElementById('mCat').value,
+    ar, en, ar_d: document.getElementById('mArD').value, en_d: document.getElementById('mEnD').value,
+    price: parseInt(document.getElementById('mPrice').value)||0, sizes:['M'], active:true,
+    img: document.getElementById('mImg').value||''
+  });
+  saveLS('v60_menu_items', ITEMS);
+  ['mAr','mEn','mArD','mEnD','mImg'].forEach(id=>document.getElementById(id).value='');
+  renderMenuAdmin(); renderDashboard();
+});
+
+/* ---- EVENTS CRUD ---- */
+function renderEventsAdmin(){
+  document.getElementById('eventsTable').innerHTML = EVENTS.map((ev,idx)=>`
+    <tr><td>${ev.ar}</td><td>${new Date(ev.date).toLocaleString('ar-IQ')}</td>
+    <td><button class="btn-del" data-delev="${idx}">حذف</button></td></tr>`).join('') ||
+    '<tr><td colspan="3" style="color:var(--muted);text-align:center;">لا توجد فعاليات</td></tr>';
+  document.querySelectorAll('[data-delev]').forEach(b=>b.addEventListener('click', ()=>{
+    EVENTS.splice(parseInt(b.getAttribute('data-delev')),1); saveLS('v60_events',EVENTS); renderEventsAdmin();
+  }));
+}
+document.getElementById('addEventBtn').addEventListener('click', ()=>{
+  const ar=document.getElementById('eAr').value.trim(), date=document.getElementById('eDate').value;
+  if(!ar||!date) return alert('أدخل العنوان والتاريخ');
+  EVENTS.push({id:Date.now(), ar, en:document.getElementById('eEn').value||ar, date,
+    ar_d:document.getElementById('eArD').value, en_d:document.getElementById('eEnD').value||''});
+  saveLS('v60_events', EVENTS);
+  ['eAr','eEn','eDate','eArD','eEnD'].forEach(id=>document.getElementById(id).value='');
+  renderEventsAdmin();
+});
+
+/* ---- THEMES ---- */
+function renderThemesAdmin(){
+  document.getElementById('seasonGrid').innerHTML = SEASONS.map(s=>`
+    <div class="season-card ${s.id===SEASON?'active':''}" data-s="${s.id}">
+      <div class="emo">${s.emoji}</div><div class="nm">${s.ar}</div></div>`).join('');
+  document.querySelectorAll('.season-card').forEach(c=>c.addEventListener('click', ()=>{
+    SEASON = c.getAttribute('data-s'); saveLS('v60_season', SEASON); renderThemesAdmin();
+  }));
+  const sched = loadLS('v60_theme_schedule', null);
+  document.getElementById('schedTxt').textContent = sched ? `مُجدوَل من ${sched.start} إلى ${sched.end}` : 'لا توجد جدولة محفوظة';
+}
+document.getElementById('saveSchedule').addEventListener('click', ()=>{
+  const start=document.getElementById('thStart').value, end=document.getElementById('thEnd').value;
+  if(!start||!end) return alert('أدخل تاريخ البداية والنهاية');
+  saveLS('v60_theme_schedule', {start,end});
+  renderThemesAdmin();
+});
+
+/* ---- ORDERS ---- */
+function renderOrdersAdmin(){
+  document.getElementById('allOrders').innerHTML = ORDERS.map((o,idx)=>`
+    <tr><td>#${o.id.toString().slice(-4)}</td><td>${o.items.map(i=>i.name+' ×'+i.qty+(i.size?(' ('+i.size+')'):'')).join('، ')}</td>
+    <td>${o.items.map(i=>i.note).filter(Boolean).join('، ')||'-'}</td>
+    <td>${o.total.toLocaleString()} د.ع</td>
+    <td><select class="status-sel" data-idx="${idx}">
+      <option value="preparing" ${o.status==='preparing'?'selected':''}>قيد التحضير</option>
+      <option value="ready" ${o.status==='ready'?'selected':''}>جاهز</option>
+      <option value="delivered" ${o.status==='delivered'?'selected':''}>تم التسليم</option>
+    </select></td>
+    <td>${new Date(o.time).toLocaleString('ar-IQ')}</td></tr>`).join('') ||
+    '<tr><td colspan="6" style="color:var(--muted);text-align:center;">لا توجد طلبات بعد</td></tr>';
+  document.querySelectorAll('.status-sel').forEach(sel=>sel.addEventListener('change', ()=>{
+    ORDERS[parseInt(sel.getAttribute('data-idx'))].status = sel.value; saveLS('v60_orders', ORDERS); renderDashboard();
+  }));
+}
+
+/* ---- GIFTS ---- */
+function renderGiftsAdmin(){
+  document.getElementById('giftCardsTable').innerHTML = GIFTCARDS.map((g,idx)=>`
+    <tr><td style="font-family:'Playfair Display',serif;">${g.code}</td><td>${g.amount.toLocaleString()} د.ع</td>
+    <td>${g.from}</td><td>${g.to}</td><td>${g.msg||'-'}</td>
+    <td><input type="checkbox" data-gidx="${idx}" ${g.redeemed?'checked':''}></td>
+    <td>${new Date(g.time).toLocaleString('ar-IQ')}</td></tr>`).join('') ||
+    '<tr><td colspan="7" style="color:var(--muted);text-align:center;">لا توجد بطاقات هدايا بعد</td></tr>';
+  document.querySelectorAll('[data-gidx]').forEach(cb=>cb.addEventListener('change', ()=>{
+    GIFTCARDS[parseInt(cb.getAttribute('data-gidx'))].redeemed = cb.checked; saveLS('v60_giftcards', GIFTCARDS);
+  }));
+  const orderGifts = [];
+  ORDERS.forEach(o=>o.items.forEach(it=>{ if(it.giftCode) orderGifts.push({...it, orderId:o.id}); }));
+  document.getElementById('orderGiftsTable').innerHTML = orderGifts.map(g=>`
+    <tr><td style="font-family:'Playfair Display',serif;">${g.giftCode}</td><td>${g.name}</td>
+    <td>${g.gift?g.gift.to:'-'}</td><td>${g.gift?g.gift.msg||'-':'-'}</td><td>#${g.orderId.toString().slice(-4)}</td></tr>`).join('') ||
+    '<tr><td colspan="5" style="color:var(--muted);text-align:center;">لا توجد رموز إهداء بعد</td></tr>';
+}
+
+/* ---- RATINGS ---- */
+function renderRatingsAdmin(){
+  const avg = avgRating();
+  const dist = [5,4,3,2,1].map(n=>RATINGS.filter(r=>r.stars===n).length);
+  document.getElementById('ratingStatGrid').innerHTML = `
+    <div class="stat-card"><div class="v">${avg?avg.toFixed(2):'—'}</div><div class="l">متوسط التقييم</div></div>
+    <div class="stat-card"><div class="v">${RATINGS.length}</div><div class="l">عدد التقييمات</div></div>
+    <div class="stat-card"><div class="v">${dist[0]}</div><div class="l">5 نجوم</div></div>
+    <div class="stat-card"><div class="v">${dist[3]+dist[4]}</div><div class="l">نجمتان أو أقل</div></div>`;
+  document.getElementById('ratingsTable').innerHTML = RATINGS.map(r=>`
+    <tr><td>${'⭐'.repeat(r.stars)}</td><td>${r.comment||'-'}</td><td>#${r.orderId?r.orderId.toString().slice(-4):'-'}</td>
+    <td>${new Date(r.time).toLocaleString('ar-IQ')}</td></tr>`).join('') ||
+    '<tr><td colspan="4" style="color:var(--muted);text-align:center;">لا توجد تقييمات بعد</td></tr>';
+}
+
+/* refresh live sections periodically to reflect customer-side activity */
+setInterval(()=>{
+  if(document.getElementById('shell').style.display!=='block') return;
+  ORDERS = loadLS('v60_orders', []); ITEMS = loadLS('v60_menu_items', ITEMS);
+  GIFTCARDS = loadLS('v60_giftcards', []); RATINGS = loadLS('v60_ratings', []);
+  renderDashboard();
+  if(document.getElementById('view-orders').classList.contains('active')) renderOrdersAdmin();
+  if(document.getElementById('view-gifts').classList.contains('active')) renderGiftsAdmin();
+  if(document.getElementById('view-ratings').classList.contains('active')) renderRatingsAdmin();
+}, 4000);
+</script>
+</body>
+</html>
