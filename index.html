@@ -10,6 +10,7 @@
 <style>
 :root{
   /* V60 default theme — steel gray / black / white */
+  --walnut:#806219; --walnut-soft:#B2A075;
   --bg:#FFFFFF; --bg-soft:#F3F3F3; --surface:#FFFFFF; --surface-2:#DFDFDF;
   --ink:#000000; --ink-soft:#333333; --muted:#666666;
   --accent:#000000; --accent-ink:#FFFFFF; --accent2:#ACAFB4; --line:rgba(0,0,0,.14);
@@ -129,12 +130,12 @@ header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);
   font-size:11px;font-weight:700;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;}
 .lang-btn{font-size:12px;font-weight:700;letter-spacing:1px;}
 #cartFab{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline-end:max(20px,env(safe-area-inset-right,0px));
-  z-index:70;background:var(--accent);color:var(--accent-ink);border:none;border-radius:50%;
+  z-index:70;background:var(--walnut);color:#FFFFFF;border:none;border-radius:50%;
   width:56px;height:56px;display:flex;align-items:center;justify-content:center;cursor:pointer;
   box-shadow:0 10px 26px var(--shadow);transition:transform .2s;}
 #cartFab:hover{transform:translateY(-2px);}
 #cartFab svg{width:24px;height:24px;}
-#cartFab .cart-badge{background:var(--surface);color:var(--ink);border:1.5px solid var(--accent);width:20px;height:20px;font-size:11px;}
+#cartFab .cart-badge{background:var(--surface);color:var(--ink);border:1.5px solid var(--walnut);width:20px;height:20px;font-size:11px;}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;margin-top:8px;border-radius:22px;overflow:hidden;
@@ -211,11 +212,11 @@ header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);
   background:linear-gradient(135deg,var(--surface-2),var(--bg-soft));color:var(--accent);}
 .card-media svg{width:46px;height:46px;}
 .card-body{padding:14px 14px 16px;min-width:0;}
-.card-name{font-weight:800;font-size:15px;margin:0 0 2px;}
+.card-name{font-weight:800;font-size:15px;margin:0 0 2px;color:var(--walnut);}
 .card-name small{display:block;font-weight:500;color:var(--muted);font-size:12px;}
 .card-desc{color:var(--ink-soft);font-size:12.5px;margin:4px 0 10px;min-height:32px;}
 .card-foot{display:flex;align-items:center;justify-content:space-between;}
-.price{font-weight:800;color:var(--accent);font-family:'Anton',sans-serif;font-size:16px;}
+.price{font-weight:800;color:var(--walnut);font-family:'Anton',sans-serif;font-size:16px;}
 .add-btn{border:1px solid var(--accent);background:transparent;color:var(--accent);width:32px;height:32px;
   border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
 .add-btn:hover{background:var(--accent);color:var(--accent-ink);}
@@ -282,7 +283,7 @@ header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);
 
 /* ---------- AI ASSISTANT ---------- */
 #ai-fab{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline-start:max(20px,env(safe-area-inset-left,0px));
-  z-index:70;background:var(--accent);color:var(--accent-ink);border:none;border-radius:30px;
+  z-index:70;background:var(--walnut);color:#FFFFFF;border:none;border-radius:30px;
   padding:13px 18px;font-weight:800;font-size:13px;display:flex;align-items:center;gap:8px;cursor:pointer;
   box-shadow:0 10px 26px var(--shadow);}
 #ai-panel{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom,0px));inset-inline-start:max(20px,env(safe-area-inset-left,0px));
@@ -343,7 +344,7 @@ header.solid{background:var(--surface);box-shadow:0 6px 24px var(--shadow);
 .about-tag{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
 .about-body p{color:var(--ink-soft);font-size:14px;line-height:1.9;margin:0 0 18px;max-width:640px;}
 .about-stats{display:flex;gap:28px;flex-wrap:wrap;}
-.about-stat b{display:block;font-size:26px;font-family:'Anton',sans-serif;color:var(--accent);}
+.about-stat b{display:block;font-size:26px;font-family:'Anton',sans-serif;color:var(--walnut);}
 .about-stat span{font-size:12px;color:var(--muted);}
 
 /* ---------- PROMO GIFT ---------- */
